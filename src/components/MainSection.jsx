@@ -53,7 +53,7 @@ export default function MainSection() {
     visibleTodos = todos.filter((task) => task.completed === true);
   }
 
-  function remainingTodos() {
+  function remainingTasks() {
     return todos.filter((task) => task.completed === false).length;
   }
 
@@ -112,8 +112,9 @@ export default function MainSection() {
       />
       <TodoFilter
         onFilterSelect={filterTodo}
-        remainingCount={remainingTodos()}
+        remainingCount={remainingTasks()}
         clearTasks={clearCompleted}
+        selectedFilter={selectedFilter}
       />
       <p className="drag-text">Drag and drop to reorder list</p>
     </div>

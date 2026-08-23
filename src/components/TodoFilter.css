@@ -53,6 +53,10 @@
   color: var(--hover-color);
 }
 
+.active {
+  color: var(--active-color);
+}
+
 .remainingCount {
   color: var(--font-color2);
 }
