@@ -1,7 +1,8 @@
 import "./Header.css";
-import logo from "../assets/images/icon-moon.svg";
+import moon from "../assets/images/icon-moon.svg";
+import sun from "../assets/images/icon-sun.svg";
 
-export default function Header({ setDarkMode }) {
+export default function Header({ setDarkMode, darkMode }) {
   return (
     <header className="headerContainer">
       <div className="header-wrapper">
@@ -11,7 +12,7 @@ export default function Header({ setDarkMode }) {
           aria-label="Theme toggle"
           onClick={() => setDarkMode((prevDarkMode) => !prevDarkMode)}
         >
-          <img src={logo} />
+          <img src={darkMode ? sun : moon} />
         </button>
       </div>
     </header>

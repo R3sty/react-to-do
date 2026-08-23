@@ -23,7 +23,7 @@ function App() {
 
   return (
     <div className={darkMode ? "dark" : ""}>
-      <Header setDarkMode={setDarkMode} />
+      <Header setDarkMode={setDarkMode} darkMode={darkMode} />
       <main>
         <MainSection />
       </main>

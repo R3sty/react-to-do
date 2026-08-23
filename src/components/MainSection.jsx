@@ -16,7 +16,6 @@ export default function MainSection() {
       completed: false,
     }; // memo: I got stuck at this part since I have created this variable outside of this function and It was looking for the data addTodo function is receiving(taskText).
     setTodos((prevTodos) => [...prevTodos, newTask]); //Take the current todo list, add this new todo at the end, and save the new list
-    console.log("adding tasks");
   }
 
   function toggleComplete(id) {
@@ -95,10 +94,6 @@ export default function MainSection() {
     remainingTodos.splice(index, 0, draggedTodo);
     setTodos(remainingTodos);
   }
-
-  useEffect(() => {
-    console.log(todos);
-  }, [todos]);
 
   return (
     <div className="main-container">
