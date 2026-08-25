@@ -11,13 +11,13 @@ export default function TodoList({
 }) {
   return (
     <ul className="todo-list">
-      {todoItems.map((task, index) => (
+      {todoItems.map((task) => (
         <li
           className="todo-item"
           key={task.id}
           draggable={true}
           onDragStart={() => draggedId(task.id)}
-          onDrop={() => handleDrop(index)}
+          onDrop={() => handleDrop(task.id)}
           onDragOver={(e) => e.preventDefault()}
         >
           <button

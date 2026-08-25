@@ -12,7 +12,7 @@ export default function Header({ setDarkMode, darkMode }) {
           aria-label="Theme toggle"
           onClick={() => setDarkMode((prevDarkMode) => !prevDarkMode)}
         >
-          <img src={darkMode ? sun : moon} />
+          <img src={darkMode ? sun : moon} alt="Theme Icon" />
         </button>
       </div>
     </header>

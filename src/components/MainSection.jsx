@@ -86,12 +86,19 @@ export default function MainSection() {
     draggedTodoId.current = id;
   }
 
-  function handleDrop(index) {
+  function handleDrop(dropTargetId) {
     const draggedTodo = todos.find((task) => task.id === draggedTodoId.current);
     const remainingTodos = todos.filter(
       (task) => task.id !== draggedTodoId.current,
     );
-    remainingTodos.splice(index, 0, draggedTodo);
+    let dropTargetIndex = todos.findIndex((task) => task.id === dropTargetId);
+    const draggedIndex = todos.findIndex(
+      (task) => task.id === draggedTodoId.current,
+    );
+    if (draggedIndex < dropTargetIndex) {
+      dropTargetIndex++;
+    }
+    remainingTodos.splice(dropTargetIndex, 0, draggedTodo);
     setTodos(remainingTodos);
   }
 
