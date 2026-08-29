@@ -7,6 +7,9 @@ export default function TodoList({
   onButtonClick,
   onDeleteButton,
   draggedId,
+  setDragging,
+  stopDragging,
+  checkDragging,
   handleDrop,
 }) {
   return (
@@ -15,8 +18,25 @@ export default function TodoList({
         <li
           className="todo-item"
           key={task.id}
+          data-id={task.id}
           draggable={true}
           onDragStart={() => draggedId(task.id)}
+          onPointerDown={() => {
+            draggedId(task.id);
+          }}
+          onPointerMove={() => {
+            setDragging();
+          }}
+          onPointerUp={(e) => {
+            const element = document.elementFromPoint(e.clientX, e.clientY);
+            if (element) {
+              const todoElement = element.closest("[data-id]");
+              if (checkDragging() && todoElement) {
+                handleDrop(todoElement.dataset.id);
+              }
+            }
+            stopDragging();
+          }}
           onDrop={() => handleDrop(task.id)}
           onDragOver={(e) => e.preventDefault()}
         >

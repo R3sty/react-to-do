@@ -81,9 +81,22 @@ export default function MainSection() {
 
   //Drag and Drop
   const draggedTodoId = useRef(null);
+  const isDragging = useRef(false);
 
   function draggedId(id) {
     draggedTodoId.current = id;
+  }
+
+  function setDragging() {
+    isDragging.current = true;
+  }
+
+  function stopDragging() {
+    isDragging.current = false;
+  }
+
+  function checkDragging() {
+    return isDragging.current;
   }
 
   function handleDrop(dropTargetId) {
@@ -91,13 +104,7 @@ export default function MainSection() {
     const remainingTodos = todos.filter(
       (task) => task.id !== draggedTodoId.current,
     );
-    let dropTargetIndex = todos.findIndex((task) => task.id === dropTargetId);
-    const draggedIndex = todos.findIndex(
-      (task) => task.id === draggedTodoId.current,
-    );
-    if (draggedIndex < dropTargetIndex) {
-      dropTargetIndex++;
-    }
+    const dropTargetIndex = todos.findIndex((task) => task.id === dropTargetId);
     remainingTodos.splice(dropTargetIndex, 0, draggedTodo);
     setTodos(remainingTodos);
   }
@@ -110,6 +117,9 @@ export default function MainSection() {
         onButtonClick={toggleComplete}
         onDeleteButton={deleteTodo}
         draggedId={draggedId}
+        setDragging={setDragging}
+        stopDragging={stopDragging}
+        checkDragging={checkDragging}
         handleDrop={handleDrop}
       />
       <TodoFilter
